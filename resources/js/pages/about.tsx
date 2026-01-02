@@ -1,6 +1,6 @@
-import { dashboard, login, register } from '@/routes';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage, router } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 
 export default function About({
     canRegister = true,
@@ -19,7 +19,7 @@ export default function About({
                 />
             </Head>
             <p>this is about</p>
-            <Link href={dashboard()}>Dashboard</Link>
+            <Link href={route('dashboard')}>Dashboard</Link>
         </>
     );
 }

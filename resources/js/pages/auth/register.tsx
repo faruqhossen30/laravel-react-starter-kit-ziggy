@@ -1,6 +1,5 @@
-import { login } from '@/routes';
-import { store } from '@/routes/register';
 import { Form, Head } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
@@ -18,7 +17,8 @@ export default function Register() {
         >
             <Head title="Register" />
             <Form
-                {...store.form()}
+                action={route('register')}
+                method="post"
                 resetOnSuccess={['password', 'password_confirmation']}
                 disableWhileProcessing
                 className="flex flex-col gap-6"
@@ -103,7 +103,7 @@ export default function Register() {
 
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6}>
+                            <TextLink href={route('login')} tabIndex={6}>
                                 Log in
                             </TextLink>
                         </div>

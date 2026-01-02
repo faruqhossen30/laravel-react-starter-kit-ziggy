@@ -54,7 +54,8 @@ export default function DeleteUser() {
                         </DialogDescription>
 
                         <Form
-                            {...ProfileController.destroy.form()}
+                            action={route('profile.destroy')}
+                            method="delete"
                             options={{
                                 preserveScroll: true,
                             }}
